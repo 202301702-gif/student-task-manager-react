@@ -4,7 +4,7 @@ import TaskItem from "./TaskItem";
 function TaskList({ tasks, onToggle, onDelete }) {
   if (tasks.length === 0) {
     return (
-      <div className="alert alert-secondary">
+      <div className="alert alert-info text-center">
         No tasks found.
       </div>
     );

@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {
-      const savedValue = localStorage.getItem(key);
+      const storedValue = localStorage.getItem(key);
 
-      if (savedValue) {
-        return JSON.parse(savedValue);
+      if (storedValue !== null) {
+        return JSON.parse(storedValue);
       }
 
       return initialValue;
@@ -15,11 +15,16 @@ function useLocalStorage(key, initialValue) {
     }
   });
 
-  useEffect(() => {
-    localStorage.setItem(key, JSON.stringify(value));
-  }, [key, value]);
+  const updateValue = (newValue) => {
+    try {
+      setValue(newValue);
+      localStorage.setItem(key, JSON.stringify(newValue));
+    } catch (error) {
+      console.error("Could not save data:", error);
+    }
+  };
 
-  return [value, setValue];
+  return [value, updateValue];
 }
 
 export default useLocalStorage;

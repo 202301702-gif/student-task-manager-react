@@ -1,11 +1,28 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
+
+import ThemeToggle from "./ThemeToggle";
+import { useTheme } from "../context/ThemeContext";
 
 function Navbar() {
+  const cartItems = useSelector((state) => state.cart.items);
+
+  const { darkMode } = useTheme();
+
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <nav
+      className={`navbar navbar-expand-lg ${
+        darkMode ? "navbar-dark bg-dark" : "navbar-dark bg-primary"
+      }`}
+    >
       <div className="container">
-        <NavLink to="/" className="navbar-brand fw-bold">
+        <NavLink className="navbar-brand fw-bold" to="/">
           Student Task Manager
         </NavLink>
 
@@ -22,53 +39,35 @@ function Navbar() {
         </button>
 
         <div className="collapse navbar-collapse" id="mainNavbar">
-          <ul className="navbar-nav ms-auto">
+          <div className="navbar-nav ms-auto align-items-lg-center">
+            <NavLink className="nav-link" to="/">
+              Home
+            </NavLink>
 
-            <li className="nav-item">
-              <NavLink
-                to="/"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active fw-bold" : ""}`
-                }
-              >
-                Home
-              </NavLink>
-            </li>
+            <NavLink className="nav-link" to="/tasks">
+              Tasks
+            </NavLink>
 
-            <li className="nav-item">
-              <NavLink
-                to="/tasks"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active fw-bold" : ""}`
-                }
-              >
-                Tasks
-              </NavLink>
-            </li>
+            <NavLink className="nav-link" to="/products">
+              Products
+            </NavLink>
 
-            <li className="nav-item">
-              <NavLink
-                to="/about"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active fw-bold" : ""}`
-                }
-              >
-                About
-              </NavLink>
-            </li>
+            <NavLink className="nav-link" to="/about">
+              About
+            </NavLink>
 
-            <li className="nav-item">
-              <NavLink
-                to="/contact"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active fw-bold" : ""}`
-                }
-              >
-                Contact
-              </NavLink>
-            </li>
+            <NavLink className="nav-link" to="/contact">
+              Contact
+            </NavLink>
 
-          </ul>
+            <span className="nav-link">
+              🛒 Cart: {cartCount}
+            </span>
+
+            <div className="ms-lg-2 mt-2 mt-lg-0">
+              <ThemeToggle />
+            </div>
+          </div>
         </div>
       </div>
     </nav>

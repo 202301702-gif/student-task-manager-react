@@ -1,40 +1,41 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+import { useTheme } from "../context/ThemeContext";
+
 function Home() {
+  const { darkMode } = useTheme();
+
   return (
-    <div className="page-container">
+    <section className="page-container">
+      <div className="hero-card">
+        <div>
+          <span className="badge bg-primary mb-3">
+            ReactJS Assignment 4
+          </span>
 
-      <section className="hero-section">
+          <h1>Student Task Manager</h1>
 
-        <h1>Welcome to Student Task Manager</h1>
+          <p className={darkMode ? "text-light" : ""}>
+            Manage your tasks and explore our shopping cart
+            using Context API and Redux Toolkit.
+          </p>
 
-        <p>
-          Organize your tasks, track your progress,
-          and stay productive.
-        </p>
+          <div className="d-flex gap-2 flex-wrap">
+            <Link to="/tasks" className="btn btn-primary">
+              Open Tasks
+            </Link>
 
-        <div className="home-buttons">
-
-          <Link
-            to="/tasks"
-            className="btn btn-primary"
-          >
-            Manage My Tasks
-          </Link>
-
-          <Link
-            to="/contact"
-            className="btn btn-outline-primary"
-          >
-            Contact Us
-          </Link>
-
+            <Link
+              to="/products"
+              className="btn btn-outline-primary"
+            >
+              View Products
+            </Link>
+          </div>
         </div>
-
-      </section>
-
-    </div>
+      </div>
+    </section>
   );
 }
 

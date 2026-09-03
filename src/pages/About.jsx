@@ -2,41 +2,55 @@ import React from "react";
 
 function About() {
   return (
-    <div className="page-container">
-
+    <section className="page-container">
       <div className="content-card">
-
         <h1>About Student Task Manager</h1>
 
         <p>
-          Student Task Manager is a simple React
-          application that helps students organize
-          their daily tasks and keep track of their
-          progress.
+          Student Task Manager is a React application that helps
+          students organize their daily tasks and courses.
         </p>
 
         <p>
-          The application uses React components,
-          React Router, custom hooks, forms,
-          validation, local storage and Axios.
+          This version demonstrates global state management using
+          Context API and Redux Toolkit.
         </p>
 
-        <h3>Project Features</h3>
+        <div className="row g-3 mt-3">
+          <div className="col-md-4">
+            <div className="feature-card">
+              <h5>Task Management</h5>
 
-        <ul>
-          <li>Task management</li>
-          <li>Task search and filtering</li>
-          <li>Local storage</li>
-          <li>Multiple pages</li>
-          <li>Contact form validation</li>
-          <li>Axios API request</li>
-          <li>Custom React Hook</li>
-          <li>404 Not Found page</li>
-        </ul>
+              <p>
+                Add, complete and manage your student tasks.
+              </p>
+            </div>
+          </div>
 
+          <div className="col-md-4">
+            <div className="feature-card">
+              <h5>Context API</h5>
+
+              <p>
+                The theme is shared between different components
+                using Context API.
+              </p>
+            </div>
+          </div>
+
+          <div className="col-md-4">
+            <div className="feature-card">
+              <h5>Redux Toolkit</h5>
+
+              <p>
+                Redux manages the shopping cart state across the
+                application.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-
-    </div>
+    </section>
   );
 }
 

@@ -3,29 +3,23 @@ import { Link } from "react-router-dom";
 
 function NotFound() {
   return (
-    <div className="page-container">
-
-      <div className="not-found">
-
-        <h1>404</h1>
+    <section className="page-container text-center">
+      <div className="content-card">
+        <div className="not-found-number">
+          404
+        </div>
 
         <h2>Page Not Found</h2>
 
-        <p>
-          Sorry, the page you are looking for
-          does not exist.
+        <p className="text-muted">
+          Sorry, the page you are looking for does not exist.
         </p>
 
-        <Link
-          to="/"
-          className="btn btn-primary"
-        >
+        <Link to="/" className="btn btn-primary">
           Back to Home
         </Link>
-
       </div>
-
-    </div>
+    </section>
   );
 }
 

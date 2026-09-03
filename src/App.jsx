@@ -1,37 +1,40 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "./components/Header";
+import Stats from "./components/Stats";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
-import Stats from "./components/Stats";
+import useLocalStorage from "./hooks/useLocalStorage";
+
+const initialTasks = [
+  {
+    id: 1,
+    title: "Study React Hooks",
+    category: "Study",
+    completed: false,
+  },
+  {
+    id: 2,
+    title: "Finish HTML Assignment",
+    category: "Assignment",
+    completed: true,
+  },
+];
 
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Finish React assignment",
-      category: "College",
-      completed: false
-    },
-    {
-      id: 2,
-      title: "Review JavaScript ES6",
-      category: "Study",
-      completed: true
-    },
-    {
-      id: 3,
-      title: "Practice CSS",
-      category: "Practice",
-      completed: false
-    }
-  ]);
+  const [tasks, setTasks] = useLocalStorage("student-tasks", initialTasks);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+
+  useEffect(() => {
+    document.title = "Student Task Manager";
+  }, []);
 
   const addTask = (title, category) => {
     const newTask = {
       id: Date.now(),
       title: title,
       category: category,
-      completed: false
+      completed: false,
     };
 
     setTasks([...tasks, newTask]);
@@ -51,67 +54,84 @@ function App() {
     setTasks(tasks.filter((task) => task.id !== id));
   };
 
-  const completedCount = tasks.filter(
-    (task) => task.completed
-  ).length;
+  const clearCompleted = () => {
+    setTasks(tasks.filter((task) => !task.completed));
+  };
+
+  const completedCount = tasks.filter((task) => task.completed).length;
+
+  const filteredTasks = tasks.filter((task) => {
+    const matchesSearch = task.title
+      .toLowerCase()
+      .includes(search.toLowerCase());
+
+    const matchesFilter =
+      filter === "All" ||
+      (filter === "Completed" && task.completed) ||
+      (filter === "Pending" && !task.completed);
+
+    return matchesSearch && matchesFilter;
+  });
 
   return (
-    <div className="app">
-      <Header total={tasks.length} />
+    <div className="app-container">
+      <Header />
 
-      <main className="container">
+      <main className="container py-4">
+        <div className="intro-card mb-4">
+          <h2>Manage Your Tasks</h2>
+          <p>
+            Add, complete and organize your daily student tasks easily.
+          </p>
+        </div>
 
-        <section className="intro">
-          <div>
-            <p className="small-title">MY PRODUCTIVITY</p>
-
-            <h2>Stay on top of your tasks</h2>
-
-            <p className="description">
-              Add your tasks, organize them and keep track
-              of what you have finished.
-            </p>
-          </div>
-
-          <Stats
-            total={tasks.length}
-            completed={completedCount}
-          />
-        </section>
+        <Stats
+          total={tasks.length}
+          completed={completedCount}
+          pending={tasks.length - completedCount}
+        />
 
         <TaskForm onAddTask={addTask} />
 
-        <section className="tasks-section">
-
-          <div className="section-heading">
-            <h3>My Tasks</h3>
-
-            <span>
-              {tasks.length} tasks
-            </span>
+        <div className="row g-3 align-items-center mb-4">
+          <div className="col-md-8">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Search tasks..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              style={{ minHeight: "42px" }}
+            />
           </div>
 
-          {tasks.length === 0 ? (
-            <div className="empty-box">
-              No tasks yet. Add your first task!
-            </div>
-          ) : (
-            <TaskList
-              tasks={tasks}
-              onToggle={toggleTask}
-              onDelete={deleteTask}
-            />
-          )}
+          <div className="col-md-4">
+            <select
+              className="form-select"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            >
+              <option value="All">All Tasks</option>
+              <option value="Completed">Completed</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </div>
+        </div>
 
-          {completedCount > 0 && (
-            <p className="completed-message">
-              Great! You have completed {completedCount} task
-              {completedCount > 1 && "s"}.
-            </p>
-          )}
+        <TaskList
+          tasks={filteredTasks}
+          onToggle={toggleTask}
+          onDelete={deleteTask}
+        />
 
-        </section>
-
+        {completedCount > 0 && (
+          <button
+            className="btn btn-outline-danger mt-3"
+            onClick={clearCompleted}
+          >
+            Clear Completed Tasks
+          </button>
+        )}
       </main>
     </div>
   );

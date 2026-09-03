@@ -1,29 +1,31 @@
 import React from "react";
+import styled from "styled-components";
 
-function Header({ total }) {
+const HeaderBox = styled.header`
+  background: #212529;
+  color: white;
+  padding: 20px 0;
+`;
+
+const HeaderTitle = styled.h1`
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+`;
+
+const HeaderText = styled.p`
+  margin: 5px 0 0;
+  color: #ced4da;
+`;
+
+function Header() {
   return (
-    <header className="header">
-      <div className="header-content">
-
-        <div className="logo">
-
-          <div className="logo-icon">
-            ✓
-          </div>
-
-          <div>
-            <h1>Taskly</h1>
-            <p>Student Task Manager</p>
-          </div>
-
-        </div>
-
-        <div className="task-counter">
-          {total} {total === 1 ? "Task" : "Tasks"}
-        </div>
-
+    <HeaderBox>
+      <div className="container">
+        <HeaderTitle>Student Task Manager</HeaderTitle>
+        <HeaderText>Keep track of your study tasks</HeaderText>
       </div>
-    </header>
+    </HeaderBox>
   );
 }
 

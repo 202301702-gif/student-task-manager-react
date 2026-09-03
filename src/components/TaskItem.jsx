@@ -1,55 +1,55 @@
 import React from "react";
+
 function TaskItem({ task, onToggle, onDelete }) {
+  const cardStyle = {
+    borderLeft: task.completed
+      ? "5px solid #198754"
+      : "5px solid #0d6efd",
+    marginBottom: "12px",
+  };
 
   return (
-    <div
-      className={`task-item ${
-        task.completed ? "done" : ""
-      }`}
-    >
+    <div className="card" style={cardStyle}>
+      <div className="card-body">
+        <div className="d-flex justify-content-between align-items-center gap-3">
+          <div>
+            <h5
+              className={
+                task.completed
+                  ? "text-decoration-line-through text-muted"
+                  : ""
+              }
+            >
+              {task.title}
+            </h5>
 
-      <div className="task-main">
+            <span className="badge bg-secondary">
+              {task.category}
+            </span>
+          </div>
 
-        <button
-          className={`check-btn ${
-            task.completed ? "checked" : ""
-          }`}
-          onClick={() => onToggle(task.id)}
-        >
-          {task.completed ? "✓" : ""}
-        </button>
+          <div className="d-flex gap-2">
+            <button
+              className={
+                task.completed
+                  ? "btn btn-warning"
+                  : "btn btn-success"
+              }
+              onClick={() => onToggle(task.id)}
+              style={{ minWidth: "90px" }}
+            >
+              {task.completed ? "Undo" : "Done"}
+            </button>
 
-        <div>
-
-          <h4>
-            {task.title}
-          </h4>
-
-          <span className="category">
-            {task.category}
-          </span>
-
+            <button
+              className="btn btn-danger"
+              onClick={() => onDelete(task.id)}
+            >
+              Delete
+            </button>
+          </div>
         </div>
-
       </div>
-
-      <div className="task-actions">
-
-        <span className="status">
-          {task.completed
-            ? "Completed"
-            : "In progress"}
-        </span>
-
-        <button
-          className="delete-btn"
-          onClick={() => onDelete(task.id)}
-        >
-          Delete
-        </button>
-
-      </div>
-
     </div>
   );
 }

@@ -2,10 +2,16 @@ import React from "react";
 import TaskItem from "./TaskItem";
 
 function TaskList({ tasks, onToggle, onDelete }) {
+  if (tasks.length === 0) {
+    return (
+      <div className="alert alert-secondary">
+        No tasks found.
+      </div>
+    );
+  }
 
   return (
-    <div className="task-list">
-
+    <div>
       {tasks.map((task) => (
         <TaskItem
           key={task.id}
@@ -14,7 +20,6 @@ function TaskList({ tasks, onToggle, onDelete }) {
           onDelete={onDelete}
         />
       ))}
-
     </div>
   );
 }

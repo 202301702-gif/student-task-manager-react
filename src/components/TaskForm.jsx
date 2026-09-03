@@ -1,65 +1,54 @@
 import React, { useState } from "react";
 
 function TaskForm({ onAddTask }) {
-
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("College");
+  const [category, setCategory] = useState("Study");
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!title.trim()) {
+    if (title.trim() === "") {
       return;
     }
 
-    onAddTask(title.trim(), category);
+    onAddTask(title, category);
 
     setTitle("");
-    setCategory("College");
+    setCategory("Study");
   };
 
   return (
-    <form className="task-form" onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="card p-3 mb-4">
+      <div className="row g-3">
+        <div className="col-md-6">
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Enter task title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+        </div>
 
-      <div className="input-group">
+        <div className="col-md-4">
+          <select
+            className="form-select"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            <option value="Study">Study</option>
+            <option value="Assignment">Assignment</option>
+            <option value="Project">Project</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
 
-        <label htmlFor="task">
-          Task name
-        </label>
-
-        <input
-          id="task"
-          type="text"
-          placeholder="e.g. Study React"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-
+        <div className="col-md-2">
+          <button type="submit" className="btn btn-primary w-100">
+            Add Task
+          </button>
+        </div>
       </div>
-
-      <div className="input-group category-input">
-
-        <label htmlFor="category">
-          Category
-        </label>
-
-        <select
-          id="category"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option>College</option>
-          <option>Study</option>
-          <option>Practice</option>
-          <option>Personal</option>
-        </select>
-
-      </div>
-
-      <button type="submit">
-        + Add Task
-      </button>
-
     </form>
   );
 }

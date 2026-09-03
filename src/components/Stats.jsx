@@ -1,29 +1,29 @@
 import React from "react";
-function Stats({ total, completed }) {
+import styles from "../styles/Stats.module.css";
 
-  const percentage =
-    total === 0
-      ? 0
-      : Math.round((completed / total) * 100);
-
+function Stats({ total, completed, pending }) {
   return (
-    <div className="stats">
-
-      <div className="stat">
-        <strong>{total}</strong>
-        <span>Total</span>
+    <div className="row g-3 mb-4">
+      <div className="col-md-4">
+        <div className={styles.statCard}>
+          <h3>{total}</h3>
+          <p>Total Tasks</p>
+        </div>
       </div>
 
-      <div className="stat">
-        <strong>{completed}</strong>
-        <span>Done</span>
+      <div className="col-md-4">
+        <div className={styles.statCard}>
+          <h3>{completed}</h3>
+          <p>Completed</p>
+        </div>
       </div>
 
-      <div className="stat">
-        <strong>{percentage}%</strong>
-        <span>Progress</span>
+      <div className="col-md-4">
+        <div className={styles.statCard}>
+          <h3>{pending}</h3>
+          <p>Pending</p>
+        </div>
       </div>
-
     </div>
   );
 }

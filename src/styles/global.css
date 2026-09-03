@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  background-color: #f5f6f8;
+  font-family: Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  min-height: 100vh;
+}
+
+.intro-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #dee2e6;
+}
+
+.intro-card h2 {
+  margin-bottom: 8px;
+}
+
+.intro-card p {
+  margin: 0;
+  color: #6c757d;
+}
+
+button {
+  cursor: pointer;
+}
